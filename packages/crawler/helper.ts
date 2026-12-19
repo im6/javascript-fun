@@ -47,25 +47,57 @@ export const generateCateMap = (data) =>
     return accumulator;
   }, new Map());
 
+export const extractEmbeddedCommitDate = ($: cheerio.CheerioAPI): string => {
+  const scripts = $('script')
+    .map((_, script) => $(script).html())
+    .get()
+    .join('\n');
+  const head = scripts.match(/\bcurrentOid"?\s*:\s*"([a-f0-9]{40})"/);
+  if (!head) return '';
+
+  // Match the selected branch's commit, rather than a per-file commit date.
+  // Read the serialized values without executing the embedded JavaScript.
+  const commit = scripts.match(
+    new RegExp(
+      `\\boid"?\\s*:\\s*"${head[1]}"\\s*,\\s*"?url"?\\s*:\\s*"[^"\\n]*/commit/${head[1]}"\\s*,\\s*"?date"?\\s*:\\s*"([^"]+)"`
+    )
+  );
+  if (!commit || Number.isNaN(parseISO(commit[1]).getTime())) return '';
+
+  return commit[1];
+};
+
 export const parseExtractGithub = (body: string): GitParseResult => {
   const $ = cheerio.load(body);
 
   let star = -1;
-  let lastUpdate = '';
 
+  const starCounter = $(
+    '[data-testid="star-button"] [data-component="CounterLabel"]'
+  ).first();
   const starElems = $('span.Counter.js-social-count');
-  if (starElems.length > 0) {
+  if (starCounter.length > 0) {
+    const count = starCounter.text().trim().replace(/,/g, '');
+    const match = count.match(/^(\d+(?:\.\d+)?)\s*([km])?$/i);
+    if (match) {
+      const suffix = (match[2] || '').toLowerCase();
+      const multiplier = suffix === 'k' ? 1000 : suffix === 'm' ? 1000000 : 1;
+      star = Math.round(parseFloat(match[1]) * multiplier);
+    }
+  } else if (starElems.length > 0) {
     const starElem = starElems[0];
     const numLabel = starElem.attribs['aria-label'];
     const numStr = numLabel.split(' ')[0];
     star = parseInt(numStr, 10);
   }
 
-  const lastUpdateElems = $('relative-time');
-  if (lastUpdateElems.length > 0) {
-    const { datetime } = lastUpdateElems[0].attribs;
-    lastUpdate = datetime;
-  }
+  const lastUpdate =
+    $('[data-testid="latest-commit-details"] relative-time[datetime]')
+      .first()
+      .attr('datetime') ||
+    extractEmbeddedCommitDate($) ||
+    $('relative-time[datetime]').first().attr('datetime') ||
+    '';
 
   return {
     star,
