@@ -76,6 +76,7 @@ const getGithubList$ = () =>
                 (): Observable<GitParseResult> =>
                   of({
                     star: -1,
+                    formattedStarNum: '',
                     lastUpdate: '',
                   })
               ),

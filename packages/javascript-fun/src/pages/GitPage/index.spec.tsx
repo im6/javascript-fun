@@ -15,7 +15,8 @@ describe('render properly', () => {
             desc: 'vue desc',
             img: 'vue.svg',
             imgSrc: '/',
-            star: 39,
+            star: 37500,
+            formattedStarNum: '37.5k',
           },
           {
             name: 'react',
@@ -23,6 +24,7 @@ describe('render properly', () => {
             desc: 'vue desc',
             imgSrc: '/',
             star: 41,
+            formattedStarNum: '41',
           },
         ],
       },
@@ -33,7 +35,7 @@ describe('render properly', () => {
         list: [],
       },
     ];
-    const { getByText, rerender } = render(
+    const { getByText, getByRole, rerender } = render(
       <GitPage
         nonLazyImgIndex={-1}
         githubUrl="github.com"
@@ -57,5 +59,8 @@ describe('render properly', () => {
     );
 
     expect(getByText(src[0].name)).toBeTruthy();
+    expect(
+      getByRole('link', { name: '37.5k stars in Github' }).textContent
+    ).toContain('37.5k');
   });
 });

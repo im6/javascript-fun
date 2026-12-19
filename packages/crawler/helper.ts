@@ -71,13 +71,15 @@ export const parseExtractGithub = (body: string): GitParseResult => {
   const $ = cheerio.load(body);
 
   let star = -1;
+  let formattedStarNum = '';
 
   const starCounter = $(
     '[data-testid="star-button"] [data-component="CounterLabel"]'
   ).first();
   const starElems = $('span.Counter.js-social-count');
   if (starCounter.length > 0) {
-    const count = starCounter.text().trim().replace(/,/g, '');
+    formattedStarNum = starCounter.text().trim();
+    const count = formattedStarNum.replace(/,/g, '');
     const match = count.match(/^(\d+(?:\.\d+)?)\s*([km])?$/i);
     if (match) {
       const suffix = (match[2] || '').toLowerCase();
@@ -85,6 +87,7 @@ export const parseExtractGithub = (body: string): GitParseResult => {
       star = Math.round(parseFloat(match[1]) * multiplier);
     }
   } else if (starElems.length > 0) {
+    formattedStarNum = starElems.first().text().trim();
     const starElem = starElems[0];
     const numLabel = starElem.attribs['aria-label'];
     const numStr = numLabel.split(' ')[0];
@@ -101,6 +104,7 @@ export const parseExtractGithub = (body: string): GitParseResult => {
 
   return {
     star,
+    formattedStarNum,
     lastUpdate,
   };
 };
@@ -109,7 +113,7 @@ export const mergeResult = (
   v: GitSchema,
   parseResult: GitParseResult
 ): GitSchema => {
-  const { star, lastUpdate } = parseResult;
+  const { star, formattedStarNum, lastUpdate } = parseResult;
   const parsedDate = parseISO(lastUpdate);
   const diff = differenceInMonths(new Date(), parsedDate);
   /* istanbul ignore next */
@@ -117,6 +121,7 @@ export const mergeResult = (
   return {
     ...v,
     star,
+    formattedStarNum,
     inactiveDate,
     name: v.name || v.github.split('/')[1],
   };

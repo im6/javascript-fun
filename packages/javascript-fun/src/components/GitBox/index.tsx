@@ -1,12 +1,11 @@
 import { FC } from 'react';
-import numeral from 'numeral';
 import style from './style.less';
 
 interface GitBoxProps {
   url: string;
   name: string;
   img?: string;
-  star: number;
+  formattedStarNum: string;
   lazyImg?: string;
   inactiveDate: string;
 }
@@ -15,7 +14,7 @@ const GitBox: FC<GitBoxProps> = ({
   name,
   url,
   img,
-  star,
+  formattedStarNum,
   lazyImg,
   inactiveDate,
 }) => (
@@ -25,7 +24,7 @@ const GitBox: FC<GitBoxProps> = ({
     <img src={img} alt={name} data-i={lazyImg} />
     <div className={style.rightText}>
       <h3>{name}</h3>
-      <a href={url} aria-label={`${star} stars in Github`}>
+      <a href={url} aria-label={`${formattedStarNum} stars in Github`}>
         {inactiveDate ? (
           <span title={`It has been left unattended since ${inactiveDate}`}>
             &#128164;
@@ -33,7 +32,7 @@ const GitBox: FC<GitBoxProps> = ({
         ) : (
           <>&#9733;</>
         )}
-        &nbsp;{numeral(star).format('0,0')}
+        &nbsp;{formattedStarNum}
       </a>
     </div>
   </div>

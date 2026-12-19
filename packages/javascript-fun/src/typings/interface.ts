@@ -33,6 +33,7 @@ export interface GitSchema {
   github: string;
   name: string;
   star: number;
+  formattedStarNum: string;
   inactiveDate: string;
   img?: string;
 }

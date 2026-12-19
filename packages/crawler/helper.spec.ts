@@ -63,6 +63,7 @@ describe('test packages/crawler helper', () => {
       )
     ).toEqual({
       star: num,
+      formattedStarNum: '75.4k',
       lastUpdate: lastISO,
     });
     expect(
@@ -71,11 +72,13 @@ describe('test packages/crawler helper', () => {
       )
     ).toEqual({
       star: -1,
+      formattedStarNum: '',
       lastUpdate: '',
     });
   });
 
   test.each([
+    ['37.5k', 37500],
     ['64.7k', 64700],
     [' 1.2K ', 1200],
     ['1.5m', 1500000],
@@ -101,7 +104,7 @@ describe('test packages/crawler helper', () => {
         </button>
         <button data-testid="star-dropdown-button">Star lists</button>
       `)
-    ).toEqual({ star, lastUpdate: '' });
+    ).toEqual({ star, formattedStarNum: count.trim(), lastUpdate: '' });
   });
 
   test.each([
@@ -124,7 +127,11 @@ describe('test packages/crawler helper', () => {
           </div>
         </div>
       `)
-      ).toEqual({ star: -1, lastUpdate: '2024-10-07T23:00:43.000Z' });
+      ).toEqual({
+        star: -1,
+        formattedStarNum: '',
+        lastUpdate: '2024-10-07T23:00:43.000Z',
+      });
     }
   );
 
@@ -134,10 +141,14 @@ describe('test packages/crawler helper', () => {
         <relative-time>Unknown date</relative-time>
         <relative-time datetime="2024-10-07T23:00:43.000Z">Oct 7, 2024</relative-time>
       `)
-    ).toEqual({ star: -1, lastUpdate: '2024-10-07T23:00:43.000Z' });
+    ).toEqual({
+      star: -1,
+      formattedStarNum: '',
+      lastUpdate: '2024-10-07T23:00:43.000Z',
+    });
     expect(
       parseExtractGithub('<relative-time>Unknown date</relative-time>')
-    ).toEqual({ star: -1, lastUpdate: '' });
+    ).toEqual({ star: -1, formattedStarNum: '', lastUpdate: '' });
   });
 
   test.each([embeddedGithubHtml, embeddedGithubHtml.replace(/\s+/g, ' ')])(
@@ -182,7 +193,11 @@ describe('test packages/crawler helper', () => {
         <relative-time datetime="2020-01-01T00:00:00Z"></relative-time>
         ${embeddedGithubHtml}
       `)
-    ).toEqual({ star: -1, lastUpdate: '2024-10-07T16:00:43.000-07:00' });
+    ).toEqual({
+      star: -1,
+      formattedStarNum: '',
+      lastUpdate: '2024-10-07T16:00:43.000-07:00',
+    });
   });
 
   test('parseExtractGithub prefers the rendered latest commit over script data', () => {
@@ -193,12 +208,17 @@ describe('test packages/crawler helper', () => {
           <relative-time datetime="2024-10-07T23:00:43.000Z"></relative-time>
         </div>
       `)
-    ).toEqual({ star: -1, lastUpdate: '2024-10-07T23:00:43.000Z' });
+    ).toEqual({
+      star: -1,
+      formattedStarNum: '',
+      lastUpdate: '2024-10-07T23:00:43.000Z',
+    });
   });
 
   test('mergeResult', () => {
     const parseRes = {
-      star: 10,
+      star: 37500,
+      formattedStarNum: '37.5k',
       lastUpdate: '2011-10-05T14:48:00.000Z',
     };
     const initObj = {
@@ -206,6 +226,7 @@ describe('test packages/crawler helper', () => {
       github: 'jquery/jqeuery',
       category: 2,
       star: -1,
+      formattedStarNum: '',
       inactiveDate: '2011-10-05T14:48:00.000Z',
     };
     const calc = mergeResult(initObj, parseRes);
@@ -214,6 +235,7 @@ describe('test packages/crawler helper', () => {
       github: initObj.github,
       category: initObj.category,
       star: parseRes.star,
+      formattedStarNum: parseRes.formattedStarNum,
       inactiveDate: 'Oct 5, 2011',
     });
   });
