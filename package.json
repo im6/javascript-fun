@@ -9,6 +9,7 @@
     "test:web": "cd packages/javascript-fun && jest --coverage",
     "dev": "cd packages/javascript-fun && webpack --config ./webpack/develop.js",
     "build": "cd packages/javascript-fun && webpack --config ./webpack/production.js",
+    "build:dynamodb-observables": "npm run build --workspace=dynamodb-observables",
     "web": "cd packages/javascript-fun && node ./dist/node/server.js",
     "render": "cd packages/javascript-fun && node ./dist/node/render.js",
     "admin": "cd packages/admin && ts-node index.ts",
