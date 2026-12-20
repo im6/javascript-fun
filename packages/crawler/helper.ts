@@ -67,9 +67,9 @@ export const extractEmbeddedCommitDate = ($: cheerio.CheerioAPI): string => {
   return commit[1];
 };
 
-export const parseExtractGithub = (body: string): GitParseResult => {
-  const $ = cheerio.load(body);
-
+const extractGithubStars = (
+  $: cheerio.CheerioAPI
+): Pick<GitParseResult, 'star' | 'formattedStarNum'> => {
   let star = -1;
   let formattedStarNum = '';
 
@@ -94,18 +94,23 @@ export const parseExtractGithub = (body: string): GitParseResult => {
     star = parseInt(numStr, 10);
   }
 
-  const lastUpdate =
-    $('[data-testid="latest-commit-details"] relative-time[datetime]')
-      .first()
-      .attr('datetime') ||
-    extractEmbeddedCommitDate($) ||
-    $('relative-time[datetime]').first().attr('datetime') ||
-    '';
+  return { star, formattedStarNum };
+};
+
+const extractGithubLastUpdate = ($: cheerio.CheerioAPI): string =>
+  $('[data-testid="latest-commit-details"] relative-time[datetime]')
+    .first()
+    .attr('datetime') ||
+  extractEmbeddedCommitDate($) ||
+  $('relative-time[datetime]').first().attr('datetime') ||
+  '';
+
+export const parseExtractGithub = (body: string): GitParseResult => {
+  const $ = cheerio.load(body);
 
   return {
-    star,
-    formattedStarNum,
-    lastUpdate,
+    ...extractGithubStars($),
+    lastUpdate: extractGithubLastUpdate($),
   };
 };
 
