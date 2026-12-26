@@ -3,7 +3,4 @@ declare module '*.less' {
   export default classes;
 }
 
-declare module 'css-loader*.css' {
-  const classes: Record<string, string>;
-  export default classes;
-}
+declare module '*.css';

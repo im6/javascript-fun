@@ -8,6 +8,7 @@ const {
   clientBaseConfig,
   serverBaseConfig,
   localIdentName,
+  tailwindRule,
 } = require('./base');
 
 const outputDirectory = '../local';
@@ -35,6 +36,7 @@ const client = Object.assign(clientBaseConfig, devBase, {
         use: 'ts-loader',
         exclude: /node_modules/,
       },
+      tailwindRule,
       {
         test: /\.less$/,
         include,
