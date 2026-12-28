@@ -13,7 +13,6 @@
     "render": "cd packages/javascript-fun && NODE_ENV=production bun ./src/render/index.tsx",
     "admin": "cd packages/admin && bun --no-env-file --preload ../../tasks/load-env.ts ./index.ts",
     "collect": "cd packages/crawler && bun --no-env-file --preload ../../tasks/load-env.ts ./index.ts",
-    "sync": "cd packages/db-sync && ts-node index.ts",
     "lint": "bun lint --no-script --rule '@typescript-eslint/no-explicit-any: off' packages",
     "cp": ". ./tasks/cp.sh"
   },
@@ -24,7 +23,6 @@
     "dotenv": "^16.0.3",
     "prettier": "^2.8.8",
     "rxjs": "^7.8.1",
-    "ts-node": "^10.9.1",
     "typescript": "^5.0.4"
   }
 }

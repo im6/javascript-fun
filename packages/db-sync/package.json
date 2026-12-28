@@ -1,8 +1,0 @@
-{
-  "name": "db-sync",
-  "version": "1.0.0",
-  "license": "MIT",
-  "dependencies": {
-    "dynamodb-observables": "workspace:*"
-  }
-}

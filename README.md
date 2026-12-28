@@ -15,4 +15,4 @@ bun install
 bun run build:dynamodb-observables
 ```
 
-Use the Bun version in `package.json` and run these commands from the repository root. The library build writes the CommonJS entry point and TypeScript declarations to `packages/dynamodb-observables/dist/` for the crawler and database sync workspaces.
+Use the Bun version in `package.json` and run these commands from the repository root. The library build writes the CommonJS entry point and TypeScript declarations to `packages/dynamodb-observables/dist/` for the crawler workspace.
