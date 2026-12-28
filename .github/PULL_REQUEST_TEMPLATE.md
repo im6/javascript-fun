@@ -8,7 +8,7 @@
   2. Run `bun install --frozen-lockfile` in the repository root.
   3. If you've fixed a bug or added code that should be tested, add tests!
   4. Run `bun run lint` to run eslint.
-  5. Ensure the test suite passes (`bun run test`). Tip: `bun run test:other --watch TestName` is helpful in development.
+  5. Ensure the test suite passes with `bun run test`. Use `bun run test --watch` during development.
 -->
 
 ## Summary

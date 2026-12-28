@@ -13,76 +13,35 @@
   },
   "homepage": "https://github.com/im6/javascript-fun#readme",
   "dependencies": {
-    "@babel/core": "^7.22.1",
-    "@babel/preset-env": "^7.22.2",
-    "@babel/preset-react": "^7.22.3",
-    "@babel/preset-typescript": "^7.21.5",
     "@hono/bun": "1.0.3",
     "@tailwindcss/postcss": "4.3.5",
-    "@testing-library/react": "^14.0.0",
     "@types/bun": "1.5.0",
     "@types/numeral": "^2.0.2",
     "@types/react": "^18.2.7",
     "@types/react-dom": "^18.2.4",
     "app-constant": "workspace:*",
-    "clean-webpack-plugin": "^4.0.0",
-    "css-loader": "^6.8.1",
-    "css-minimizer-webpack-plugin": "^5.0.0",
     "hono": "5.0.6",
-    "jest-environment-jsdom": "^29.5.0",
-    "mini-css-extract-plugin": "^2.7.6",
     "numeral": "^2.0.6",
     "postcss": "^8.5.25",
-    "postcss-loader": "^7.3.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "tailwindcss": "4.3.5",
-    "terser-webpack-plugin": "^5.3.0",
-    "ts-loader": "^9.4.3",
-    "typed.js": "^2.0.16",
-    "webpack": "^5.84.1",
-    "webpack-cli": "^5.1.1",
-    "webpack-node-externals": "^3.0.0"
+    "typed.js": "^2.0.16"
   },
   "browserslist": [
     "defaults",
     "cover 99.5%"
   ],
-  "babel": {
-    "presets": [
-      "@babel/preset-env",
-      "@babel/preset-typescript",
-      [
-        "@babel/preset-react",
-        {
-          "runtime": "automatic"
-        }
-      ]
-    ]
-  },
-  "jest": {
-    "verbose": false,
-    "testEnvironment": "jsdom",
-    "clearMocks": true,
-    "moduleDirectories": [
-      "node_modules"
-    ],
-    "moduleNameMapper": {
-      "\\.css$": "<rootDir>/src/testing/styleMock.js"
-    },
-    "coverageDirectory": "coverage",
-    "coverageThreshold": {
-      "global": {
-        "branches": 100,
-        "functions": 100,
-        "lines": 100,
-        "statements": -10
-      }
-    }
+  "devDependencies": {
+    "@testing-library/react": "^14.0.0",
+    "jsdom": "^20.0.3"
   },
   "scripts": {
-    "dev": "webpack --config ./webpack/develop.js",
-    "build": "webpack --config ./webpack/production.js",
-    "test": "jest --coverage"
+    "dev": "bun run --parallel dev:assets dev:server",
+    "dev:assets": "bun ./build.ts --watch",
+    "dev:server": "NODE_ENV=development bun --watch ./src/server/index.ts",
+    "build": "bun ./build.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test --isolate"
   }
 }
