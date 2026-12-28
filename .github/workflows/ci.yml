@@ -28,6 +28,7 @@ jobs:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
       - run: bun run build:dynamodb-observables
+      - run: bun run --filter javascript-fun typecheck
       - run: bun run build
       - name: lint
         run: bun run lint
