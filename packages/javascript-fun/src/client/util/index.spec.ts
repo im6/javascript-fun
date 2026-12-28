@@ -1,6 +1,11 @@
+import { afterEach, describe, expect, jest, test } from 'bun:test';
 import { debounce, getNow } from '.';
 
 describe('debounce', () => {
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
   test('repeat calling', () => {
     jest.useFakeTimers();
     const a = debounce(() => {}, 1);

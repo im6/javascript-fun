@@ -14,11 +14,9 @@ export const criticalAssetPath = {
 
 export const domain = 'javascript.fun';
 
-/* istanbul ignore next */
 export const staticFolder =
   process.env.NODE_ENV === 'development' ? 'local' : 'dist';
 export const renderOutputFolder = 'dist/views';
-/* istanbul ignore next */
 export const publicPath =
   process.env.NODE_ENV === 'development'
     ? '/assets'
@@ -34,7 +32,6 @@ export const showDisqus = false; // also uncomment import in /src/client/layout/
 export const showAdsense = false;
 export const gitRepo = `${githubUrl}/${repoUrl}`;
 
-/* istanbul ignore next */
 export const primaryYear = (
   new Date().getFullYear() + (new Date().getMonth() < 11 ? 0 : 1)
 ).toString();
@@ -93,7 +90,6 @@ export const topNavConfig = [
 export const topNavDict = topNavConfig.reduce(
   (acc: Record<string, TopNavConfigSchema>, cur) => {
     acc[cur.to] = cur;
-    /* istanbul ignore next */
     if (!showAdsense) {
       acc[cur.to].adPositions = [-1];
     }

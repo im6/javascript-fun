@@ -6,6 +6,7 @@
     "target": "es6",
     "strict": true,
     "sourceMap": true,
+    "skipLibCheck": true,
     "moduleResolution": "node"
   },
   "exclude": ["node_modules"]
