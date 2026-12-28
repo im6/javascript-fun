@@ -1,15 +1,16 @@
 {
   "private": true,
+  "packageManager": "bun@1.5.0",
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
-    "test": "npm run test:other && npm run test:web",
+    "test": "bun run test:other && bun run test:web",
     "test:other": "jest --coverage",
-    "test:web": "cd packages/javascript-fun && jest --coverage",
-    "dev": "cd packages/javascript-fun && webpack --config ./webpack/develop.js",
-    "build": "cd packages/javascript-fun && webpack --config ./webpack/production.js",
-    "build:dynamodb-observables": "npm run build --workspace=dynamodb-observables",
+    "test:web": "bun run --filter javascript-fun test",
+    "dev": "bun run --filter javascript-fun dev",
+    "build": "bun run --filter javascript-fun build",
+    "build:dynamodb-observables": "bun run --filter dynamodb-observables build",
     "web": "cd packages/javascript-fun && node ./dist/node/server.js",
     "render": "cd packages/javascript-fun && node ./dist/node/render.js",
     "admin": "cd packages/admin && ts-node index.ts",

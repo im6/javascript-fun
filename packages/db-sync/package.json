@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "license": "MIT",
   "dependencies": {
-    "dynamodb-observables": "1.0.0"
+    "dynamodb-observables": "workspace:*"
   }
 }

@@ -23,7 +23,7 @@
     "@types/numeral": "^2.0.2",
     "@types/react": "^18.2.7",
     "@types/react-dom": "^18.2.4",
-    "app-constant": "1.0.0",
+    "app-constant": "workspace:*",
     "clean-webpack-plugin": "^4.0.0",
     "css-loader": "^6.8.1",
     "css-minimizer-webpack-plugin": "^5.0.0",
@@ -40,7 +40,8 @@
     "typed.js": "^2.0.16",
     "webpack": "^5.84.1",
     "webpack-cli": "^5.1.1",
-    "webpack-node-externals": "^3.0.0"
+    "webpack-node-externals": "^3.0.0",
+    "terser-webpack-plugin": "^5.3.0"
   },
   "browserslist": [
     "defaults",
@@ -77,5 +78,10 @@
         "statements": -10
       }
     }
+  },
+  "scripts": {
+    "dev": "webpack --config ./webpack/develop.js",
+    "build": "webpack --config ./webpack/production.js",
+    "test": "jest --coverage"
   }
 }
