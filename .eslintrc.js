@@ -1,6 +1,11 @@
 'use strict';
 const { resolve } = require('path');
 const { readdirSync, lstatSync } = require('fs');
+const { createRequire } = require('module');
+
+const requireFromWeb = createRequire(
+  resolve(__dirname, 'packages/javascript-fun/package.json')
+);
 
 const PACKAGE_DIR = 'packages';
 
@@ -18,6 +23,9 @@ module.exports = {
   ignorePatterns: ['local', 'dist'],
   extends: ['airbnb', 'prettier'],
   plugins: ['react', 'jsx-a11y', 'import', 'prettier', 'jest'],
+  settings: {
+    react: { version: requireFromWeb('react/package.json').version },
+  },
   env: {
     browser: true,
     'jest/globals': true,
