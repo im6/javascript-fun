@@ -3,13 +3,15 @@
     "allowSyntheticDefaultImports": true,
     "noImplicitAny": true,
     "noUnusedLocals": true,
-    "target": "es6",
+    "target": "es2022",
+    "module": "esnext",
     "jsx": "react-jsx",
     "resolveJsonModule": true,
     "strict": true,
     "sourceMap": true,
-    "moduleResolution": "node"
+    "moduleResolution": "bundler",
+    "skipLibCheck": true
   },
-  "include": ["src/**/*"],
+  "include": ["build.ts", "src/**/*"],
   "exclude": ["node_modules", "src/**/*.spec.ts", "src/**/*.spec.tsx"]
 }
