@@ -45,7 +45,10 @@ const client = Object.assign(clientBaseConfig, prodBase, {
 
 const server = Object.assign(serverBaseConfig, prodBase, {
   entry: {
-    server: path.join(__dirname, '../src/server'),
+    server: {
+      import: path.join(__dirname, '../src/server'),
+      library: { type: 'module' },
+    },
     render: path.join(__dirname, '../src/render'),
   },
   output: {

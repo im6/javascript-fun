@@ -46,6 +46,7 @@ const server = Object.assign(serverBaseConfig, devBase, {
   output: {
     path: path.join(__dirname, outputDirectory, 'server'),
     filename: 'index.js',
+    library: { type: 'module' },
   },
   module: {
     rules: [
