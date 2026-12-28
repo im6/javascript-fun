@@ -43,11 +43,11 @@ const Layout: FC<LayoutProps> = ({
 }) => {
   const selectedNavConfig = topNavConfig.filter((v) => v.to === url)[0];
   return (
-    <div className="pure-g">
-      <div className={`pure-u-1 pure-u-md-1-6 pure-u-lg-1-5 ${style.left}`}>
+    <div className="flex flex-wrap content-start">
+      <div className={`w-full md:w-1/6 lg:w-1/5 ${style.left}`}>
         <SideBar defaultType={leftNavInitText} />
       </div>
-      <div className={`pure-u-1 pure-u-md-5-6 pure-u-lg-4-5 ${style.right}`}>
+      <div className={`w-full md:w-5/6 lg:w-4/5 ${style.right}`}>
         <Slogan text="" />
         {!hideGithubCorner && <GithubCorner url={gitRepo} />}
         <TopNav

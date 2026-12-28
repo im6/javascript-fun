@@ -11,7 +11,7 @@ const Disqus: FC<DisqusProps> = ({ title, canonicalUrl, identifier }) => (
   <div className={style.commentBox}>
     <button
       type="button"
-      className={`pure-button pure-button-primary ${style.commentToggleBtn}`}
+      className={`cursor-pointer select-none whitespace-nowrap rounded-xs border-0 bg-[#0078e7] px-[1em] py-[0.5em] text-[1em] leading-[normal] text-white hover:brightness-95 ${style.commentToggleBtn}`}
     >
       &#128172; &nbsp; Display Comments
     </button>
