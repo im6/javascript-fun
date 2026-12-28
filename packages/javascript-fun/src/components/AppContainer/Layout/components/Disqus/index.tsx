@@ -1,5 +1,4 @@
 import { FC } from 'react';
-import style from './style.less';
 
 interface DisqusProps {
   title: string;
@@ -8,12 +7,13 @@ interface DisqusProps {
 }
 
 const Disqus: FC<DisqusProps> = ({ title, canonicalUrl, identifier }) => (
-  <div className={style.commentBox}>
+  <div className="px-5 py-1 md:px-8">
     <button
       type="button"
-      className={`cursor-pointer select-none whitespace-nowrap rounded-xs border-0 bg-[#0078e7] px-[1em] py-[0.5em] text-[1em] leading-[normal] text-white hover:brightness-95 ${style.commentToggleBtn}`}
+      data-comments-toggle
+      className="mx-auto block w-full max-w-64 cursor-pointer rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
     >
-      &#128172; &nbsp; Display Comments
+      💬 Display Comments
     </button>
     <div id="disqus_thread" />
     <script

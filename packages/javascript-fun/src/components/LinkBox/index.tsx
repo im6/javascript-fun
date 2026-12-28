@@ -1,5 +1,4 @@
 import { FC } from 'react';
-import style from './style.less';
 
 interface LinkBoxProps {
   url: string;
@@ -8,13 +7,15 @@ interface LinkBoxProps {
 }
 
 const LinkBox: FC<LinkBoxProps> = ({ url, name, desc }) => (
-  <div className={`w-1/2 lg:w-1/3 xl:w-1/4 ${style.box}`}>
-    <h3>
-      <a href={url} title={desc}>
-        {name}
-      </a>
-    </h3>
-  </div>
+  <h3 className="border-b border-dashed border-zinc-200 py-2 pr-2 text-sm wrap-anywhere md:text-lg dark:border-zinc-800">
+    <a
+      className="transition-colors hover:text-emerald-700 dark:hover:text-emerald-400"
+      href={url}
+      title={desc}
+    >
+      {name}
+    </a>
+  </h3>
 );
 
 export default LinkBox;
