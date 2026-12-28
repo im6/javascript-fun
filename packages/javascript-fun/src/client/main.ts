@@ -1,10 +1,6 @@
 import './layout';
-import '../components/GitBox/style.less';
-import gitPageStyle from '../pages/GitPage/style.less';
 import { debounce, getNow } from './util';
 import { iconCdnUrl } from '../config';
-
-const { updateTime } = gitPageStyle;
 
 const defaultIcon = (function getIconFromDate() {
   const now = new Date();
@@ -23,10 +19,8 @@ const defaultIcon = (function getIconFromDate() {
 })();
 
 const setTime = () => {
-  const timeElem = (
-    document.getElementsByClassName(updateTime) as HTMLCollectionOf<HTMLElement>
-  )[0];
-  timeElem.innerText = `Last Update on ${getNow()}`;
+  const timeElem = document.querySelector('[data-update-time]');
+  if (timeElem) timeElem.textContent = `Last Update on ${getNow()}`;
 };
 
 const lazyLoadImg = () => {
