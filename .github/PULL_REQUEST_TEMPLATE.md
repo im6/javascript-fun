@@ -7,7 +7,7 @@
   1. Fork [the repository](https://github.com/im6/javascript-fun) and create your branch from `master`.
   2. Run `bun install --frozen-lockfile` in the repository root.
   3. If you've fixed a bug or added code that should be tested, add tests!
-  4. Run `bun run lint` to run eslint.
+  4. Run `bun run lint` to check the workspaces with Bun's linter.
   5. Ensure the test suite passes with `bun run test`. Use `bun run test --watch` during development.
 -->
 

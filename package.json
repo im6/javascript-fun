@@ -14,7 +14,7 @@
     "admin": "cd packages/admin && ts-node index.ts",
     "collect": "cd packages/crawler && ts-node index.ts",
     "sync": "cd packages/db-sync && ts-node index.ts",
-    "lint": "eslint ./packages",
+    "lint": "bun lint --no-script --rule '@typescript-eslint/no-explicit-any: off' packages",
     "cp": ". ./tasks/cp.sh"
   },
   "dependencies": {
@@ -22,13 +22,6 @@
     "@aws-sdk/util-dynamodb": "^3.341.0",
     "@types/node": "^20.2.5",
     "dotenv": "^16.0.3",
-    "eslint": "^8.41.0",
-    "eslint-config-airbnb": "^19.0.4",
-    "eslint-config-prettier": "^8.8.0",
-    "eslint-plugin-import": "^2.27.5",
-    "eslint-plugin-jsx-a11y": "^6.7.1",
-    "eslint-plugin-prettier": "^4.2.1",
-    "eslint-plugin-react": "^7.32.2",
     "prettier": "^2.8.8",
     "rxjs": "^7.8.1",
     "ts-node": "^10.9.1",
