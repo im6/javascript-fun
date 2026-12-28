@@ -1,5 +1,4 @@
 import { FC } from 'react';
-import style from './style.less';
 
 interface FooterProps {
   domain: string;
@@ -16,12 +15,12 @@ const Footer: FC<FooterProps> = ({
   year,
   pageSpeedUrl,
 }) => (
-  <footer className={style.footer}>
+  <footer className="mt-28 space-y-2 border-t border-zinc-200 py-3 text-center text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
     <div>
-      Full score &#9989;&nbsp;&nbsp;by&nbsp;
+      Full score ✅ by{' '}
       <a
         href={pageSpeedUrl}
-        className={style.blue}
+        className="text-blue-600 hover:underline dark:text-blue-400"
         target="_blank"
         rel="noopener"
       >
@@ -29,12 +28,15 @@ const Footer: FC<FooterProps> = ({
       </a>
     </div>
     <div>
-      &copy; Copyright {year}&nbsp;
+      &copy; Copyright {year}{' '}
       {hideAuthor ? (
         domain
       ) : (
-        <a href="/about/">
-          <b>{author}</b>
+        <a
+          href="/about/"
+          className="font-bold text-blue-600 hover:underline dark:text-blue-400"
+        >
+          {author}
         </a>
       )}
     </div>
