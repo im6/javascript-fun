@@ -1,5 +1,4 @@
 import { FC } from 'react';
-import PureCss from '../PureCss';
 import MetaInfo from '../MetaInfo';
 import GoogleFont from '../GoogleFont';
 
@@ -44,7 +43,6 @@ const Html: FC<HtmlProps> = ({
         <link rel="mask-icon" href={favIconSvgUrl} color="#000000" />
         <link rel="alternate icon" type="image/png" href={favIconPngUrl} />
         <GoogleFont useLink={false} />
-        <PureCss />
         {criticalCss || <link href={style} rel="stylesheet" />}
 
         <script
@@ -59,7 +57,7 @@ const Html: FC<HtmlProps> = ({
             src="https://www.googletagmanager.com/ns.html?id=GTM-KQ9MZHN"
             height="0"
             width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
+            hidden
           />
         </noscript>
         {children}

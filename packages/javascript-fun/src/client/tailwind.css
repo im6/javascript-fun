@@ -1,0 +1,22 @@
+@import 'tailwindcss' source(none);
+
+@source '..';
+@custom-variant dark (&:where([data-color-mode='dark'], [data-color-mode='dark'] *));
+
+@theme {
+  --font-sans: 'Oxygen', sans-serif;
+  --color-brand: #2d4570;
+  --color-night: #0d1117;
+  --animate-wave: octocat-wave 560ms ease-in-out;
+
+  @keyframes octocat-wave {
+    20%,
+    60% {
+      transform: rotate(-25deg);
+    }
+    40%,
+    80% {
+      transform: rotate(10deg);
+    }
+  }
+}

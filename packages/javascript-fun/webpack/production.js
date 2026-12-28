@@ -2,15 +2,9 @@ const path = require('path');
 const { CleanWebpackPlugin } = require('clean-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
-const autoprefixer = require('autoprefixer');
 const TerserPlugin = require('terser-webpack-plugin'); // eslint-disable-line import/no-extraneous-dependencies
 
-const {
-  clientBaseConfig,
-  serverBaseConfig,
-  localIdentName,
-  include,
-} = require('./base');
+const { clientBaseConfig, serverBaseConfig, tailwindRule } = require('./base');
 
 const outputDirectory = '../dist';
 const prodBase = {
@@ -37,35 +31,7 @@ const client = Object.assign(clientBaseConfig, prodBase, {
         use: 'ts-loader',
         exclude: /node_modules/,
       },
-      {
-        test: /\.less$/,
-        include,
-        use: [
-          {
-            loader: MiniCssExtractPlugin.loader,
-            options: {
-              esModule: false,
-            },
-          },
-          {
-            loader: 'css-loader',
-            options: {
-              modules: {
-                localIdentName,
-              },
-            },
-          },
-          {
-            loader: 'postcss-loader',
-            options: {
-              postcssOptions: {
-                plugins: [autoprefixer()],
-              },
-            },
-          },
-          'less-loader',
-        ],
-      },
+      tailwindRule,
     ],
   },
   plugins: [
@@ -92,22 +58,6 @@ const server = Object.assign(serverBaseConfig, prodBase, {
         test: /\.tsx?$/,
         use: 'ts-loader',
         exclude: /node_modules/,
-      },
-      {
-        test: /\.less$/,
-        include,
-        use: [
-          {
-            loader: 'css-loader',
-            options: {
-              modules: {
-                localIdentName,
-                exportOnlyLocals: true,
-              },
-            },
-          },
-          'less-loader',
-        ],
       },
     ],
   },

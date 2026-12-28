@@ -3,12 +3,7 @@ const { CleanWebpackPlugin } = require('clean-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const ServerStartPlugin = require('./plugins/ServerStartPlugin');
 
-const {
-  include,
-  clientBaseConfig,
-  serverBaseConfig,
-  localIdentName,
-} = require('./base');
+const { clientBaseConfig, serverBaseConfig, tailwindRule } = require('./base');
 
 const outputDirectory = '../local';
 const devBase = {
@@ -35,27 +30,7 @@ const client = Object.assign(clientBaseConfig, devBase, {
         use: 'ts-loader',
         exclude: /node_modules/,
       },
-      {
-        test: /\.less$/,
-        include,
-        use: [
-          {
-            loader: MiniCssExtractPlugin.loader,
-            options: {
-              esModule: false,
-            },
-          },
-          {
-            loader: 'css-loader',
-            options: {
-              modules: {
-                localIdentName,
-              },
-            },
-          },
-          'less-loader',
-        ],
-      },
+      tailwindRule,
     ],
   },
   plugins: [
@@ -78,22 +53,6 @@ const server = Object.assign(serverBaseConfig, devBase, {
         test: /\.tsx?$/,
         use: 'ts-loader',
         exclude: /node_modules/,
-      },
-      {
-        test: /\.less$/,
-        include,
-        use: [
-          {
-            loader: 'css-loader',
-            options: {
-              modules: {
-                localIdentName,
-                exportOnlyLocals: true,
-              },
-            },
-          },
-          'less-loader',
-        ],
       },
     ],
   },

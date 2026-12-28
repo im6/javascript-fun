@@ -1,5 +1,4 @@
 import { FC } from 'react';
-import style from './style.less';
 
 interface AdUnitProps {
   slot: string;
@@ -7,15 +6,14 @@ interface AdUnitProps {
 }
 
 const AdUnit: FC<AdUnitProps> = ({ client, slot }) => (
-  <div className={style.adContainer}>
+  <div className="mt-8 md:overflow-hidden md:rounded-md md:border-2 md:border-brand md:p-3 dark:md:border-zinc-700">
     <script
       async
       src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`}
       crossOrigin="anonymous"
     />
     <ins
-      className="adsbygoogle"
-      style={{ display: 'block' }}
+      className="adsbygoogle block"
       data-ad-client={client}
       data-ad-slot={slot}
       data-ad-format="auto"
