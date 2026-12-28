@@ -1,8 +1,8 @@
 import * as cheerio from 'cheerio';
-import * as groupBy from 'lodash.groupby';
-import * as orderBy from 'lodash.orderby';
-import { GitParseResult, GitSchema } from './interface';
 import { format, parseISO, differenceInMonths } from 'date-fns';
+import groupBy from 'lodash.groupby';
+import orderBy from 'lodash.orderby';
+import { GitParseResult, GitSchema } from './interface';
 
 export const groupSite = (data, grp) => {
   const grpRef = grp.reduce((acc, cur) => {
@@ -121,7 +121,6 @@ export const mergeResult = (
   const { star, formattedStarNum, lastUpdate } = parseResult;
   const parsedDate = parseISO(lastUpdate);
   const diff = differenceInMonths(new Date(), parsedDate);
-  /* istanbul ignore next */
   const inactiveDate = diff > 6 ? format(parsedDate, 'MMM d, yyyy') : '';
   return {
     ...v,
