@@ -2,8 +2,7 @@ const loadDisqus = () => {
   const d = document;
   const s = d.createElement('script');
   s.src = 'https://nyjs.disqus.com/embed.js';
-  // @ts-ignore
-  s.setAttribute('data-timestamp', +new Date());
+  s.setAttribute('data-timestamp', Date.now().toString());
   (d.head || d.body).appendChild(s);
 };
 

@@ -4,17 +4,14 @@ export const debounce = (
   immediate: boolean
 ) => {
   let timeout: NodeJS.Timeout;
-  return function fn(...args: []) {
-    // must use function notation
-    // @ts-ignore
-    const context = this;
+  return function fn(this: unknown, ...args: []) {
     const later = () => {
-      if (!immediate) func.apply(context, args);
+      if (!immediate) func.apply(this, args);
     };
     const callNow = immediate && Boolean(!timeout);
     clearTimeout(timeout);
     timeout = setTimeout(later, wait);
-    callNow && func.apply(context, args);
+    callNow && func.apply(this, args);
   };
 };
 
