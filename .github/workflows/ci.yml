@@ -5,6 +5,11 @@ on:
     paths:
       - '.github/**'
       - 'packages/**'
+      - 'tasks/**'
+      - '.editorconfig'
+      - '.gitignore'
+      - '.prettierignore'
+      - '.prettierrc'
       - 'package.json'
       - 'bun.lock'
     branches:
@@ -26,6 +31,8 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
+      - name: Check formatting
+        run: bun fmt --check
       - run: bun install --frozen-lockfile
       - run: bun run build:dynamodb-observables
       - run: bun run --filter javascript-fun typecheck
