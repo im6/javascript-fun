@@ -57,7 +57,7 @@ const Html: FC<HtmlProps> = ({
             src="https://www.googletagmanager.com/ns.html?id=GTM-KQ9MZHN"
             height="0"
             width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
+            hidden
           />
         </noscript>
         {children}

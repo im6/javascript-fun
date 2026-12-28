@@ -1,37 +1,16 @@
 import { debounce } from '../util';
-import styleVars from './style';
 
-const { scrollBtn } = styleVars;
-const scrollDelay = 500;
-const showBtnPositionY = 100;
-const scrollTopElems = document.getElementsByClassName(
-  scrollBtn
-) as HTMLCollectionOf<HTMLElement>;
+const button = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
 
-if (scrollTopElems.length) {
-  const btn = scrollTopElems[0];
-  const toggleBtn = (visible: boolean) => {
-    if (visible) {
-      btn.style.opacity = '1';
-      btn.style.visibility = 'visible';
-    } else {
-      btn.style.opacity = '0';
-      btn.style.visibility = 'hidden';
-    }
-  };
-  const handleBtnVisibility = () => {
-    const distance = window.scrollY;
-    toggleBtn(distance > showBtnPositionY);
+if (button) {
+  const updateVisibility = () => {
+    button.hidden = window.scrollY <= 100;
   };
 
-  window.addEventListener(
-    'scroll',
-    debounce(handleBtnVisibility, scrollDelay, false)
-  );
-  btn.addEventListener('click', () => {
+  updateVisibility();
+  window.addEventListener('scroll', debounce(updateVisibility, 500, false));
+  button.addEventListener('click', () => {
     window.scrollTo(0, 0);
-    toggleBtn(false);
+    button.hidden = true;
   });
-} else {
-  console.error('render error.'); // eslint-disable-line no-console
 }

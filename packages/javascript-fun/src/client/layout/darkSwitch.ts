@@ -1,38 +1,14 @@
-import styles from '../../components/AppContainer/Layout/components/TopNav/style.less';
-
-const { darkSwitchBtn } = styles;
 const storageKey = 'color-mode';
 const { dataset } = document.body;
-const btns = document.getElementsByClassName(
-  darkSwitchBtn
-) as HTMLCollectionOf<HTMLElement>;
-
-if (!window.localStorage) {
-  for (let i = 0; i < btns.length; i += 1) {
-    btns[i].style.display = 'none';
-  }
-}
-
+const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
 const savedColorMode = localStorage.getItem(storageKey);
-const isSystemDarkMode = window.matchMedia(
-  '(prefers-color-scheme: dark)'
-).matches;
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-if (
-  savedColorMode === 'dark' ||
-  (savedColorMode === null && isSystemDarkMode)
-) {
+if (savedColorMode === 'dark' || (savedColorMode === null && prefersDark)) {
   dataset.colorMode = 'dark';
 }
 
-if (btns.length > 0) {
-  btns[0].addEventListener('click', () => {
-    if (dataset.colorMode === 'dark') {
-      dataset.colorMode = 'light';
-      localStorage.setItem(storageKey, 'light');
-    } else {
-      dataset.colorMode = 'dark';
-      localStorage.setItem(storageKey, 'dark');
-    }
-  });
-}
+toggle?.addEventListener('click', () => {
+  dataset.colorMode = dataset.colorMode === 'dark' ? 'light' : 'dark';
+  localStorage.setItem(storageKey, dataset.colorMode);
+});

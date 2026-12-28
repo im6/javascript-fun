@@ -10,8 +10,6 @@ import GithubCorner from './components/GithubCorner';
 
 import { TopNavConfigSchema } from '../../../typings/interface';
 
-import style from './style.less';
-
 interface LayoutProps {
   url: string;
   iconCdnUrl: string;
@@ -43,11 +41,11 @@ const Layout: FC<LayoutProps> = ({
 }) => {
   const selectedNavConfig = topNavConfig.filter((v) => v.to === url)[0];
   return (
-    <div className="flex flex-wrap content-start">
-      <div className={`w-full md:w-1/6 lg:w-1/5 ${style.left}`}>
+    <div className="min-h-screen bg-white text-brand md:grid md:grid-cols-6 lg:grid-cols-5 dark:bg-night dark:text-slate-300">
+      <aside className="sticky top-0 z-10 h-12 bg-brand md:h-screen dark:bg-zinc-700">
         <SideBar defaultType={leftNavInitText} />
-      </div>
-      <div className={`w-full md:w-5/6 lg:w-4/5 ${style.right}`}>
+      </aside>
+      <div className="flow-root md:col-span-5 lg:col-span-4">
         <Slogan text="" />
         {!hideGithubCorner && <GithubCorner url={gitRepo} />}
         <TopNav
@@ -57,7 +55,7 @@ const Layout: FC<LayoutProps> = ({
           topNavConfig={topNavConfig}
           showGithubDiscuss={false}
         />
-        {children}
+        <main className="px-5 pb-2 md:px-8 md:pb-8">{children}</main>
         <TopNav
           url={url}
           showDarkSwitch={false}
