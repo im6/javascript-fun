@@ -18,7 +18,7 @@ class ServerStartPlugin {
       if (this.child) {
         this.child.kill('SIGTERM');
       }
-      this.child = spawn('node', [this.serverEntry], {
+      this.child = spawn('bun', [this.serverEntry], {
         env: {
           ...process.env,
         },

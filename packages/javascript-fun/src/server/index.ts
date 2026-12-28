@@ -1,10 +1,11 @@
-import app from './app';
+import handleRequest from './app';
 
-const port = process.env.PORT || 3000;
-
-app.listen(port, () => {
-  // eslint-disable-next-line no-console
-  console.log(
-    `app (mode: ${process.env.NODE_ENV}) is running on: http://localhost:${port}`
-  );
+const server = Bun.serve({
+  port: Number(process.env.PORT || 3000),
+  fetch: handleRequest,
 });
+
+// eslint-disable-next-line no-console
+console.log(
+  `app (mode: ${process.env.NODE_ENV}) is running on: http://localhost:${server.port}`
+);

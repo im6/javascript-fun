@@ -58,7 +58,9 @@ const server = Object.assign(serverBaseConfig, devBase, {
   },
   plugins: [
     new CleanWebpackPlugin(),
-    new ServerStartPlugin(path.join(__dirname, outputDirectory, 'server')),
+    new ServerStartPlugin(
+      path.join(__dirname, outputDirectory, 'server/index.js')
+    ),
   ],
 });
 
