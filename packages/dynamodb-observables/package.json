@@ -5,7 +5,7 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc",
+    "build": "bun build ./src/index.ts --target=node --format=cjs --packages=external --dts --outdir dist",
     "prepack": "bun run build"
   },
   "files": [
@@ -17,7 +17,6 @@
     "rxjs": "^7.8.1"
   },
   "devDependencies": {
-    "@types/node": "^20.2.5",
-    "typescript": "^5.0.4"
+    "@types/node": "^20.2.5"
   }
 }
