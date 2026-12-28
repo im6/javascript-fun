@@ -1,11 +1,9 @@
-require('dotenv').config({ path: '../../../javascript-fun.env' });
-
-const fs = require('fs');
-
 import { resolve } from 'path';
 import { gitJsonPath, siteJsonPath, dataSourceDir } from 'app-constant';
 import { getSiteData$, getGithubData$ } from './observables';
 import { groupSite, groupGithub, generateCateMap } from './helper';
+
+const fs = require('fs');
 
 const fullDataSourceDir = resolve(process.cwd(), '../../', dataSourceDir);
 

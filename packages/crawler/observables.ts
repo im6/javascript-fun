@@ -1,5 +1,4 @@
 const ProgressBar = require('progress');
-const nodeFetch = require('node-fetch');
 const { githubUrl } = require('app-constant');
 import {
   of,
@@ -32,28 +31,15 @@ getCategory$().subscribe(category$);
 export const getSiteData$ = () => forkJoin([category$, getSite$()]);
 
 const getGithubPage$ = (subUrl: string) =>
-  defer(
-    () =>
-      new Observable((subscriber) => {
-        const httpOptions = {
-          timeout: 5 * 1000,
-          headers: {
-            Cookie,
-            'User-Agent':
-              'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.149 Safari/537.36',
-            Host: 'github.com',
-          },
-        };
-        nodeFetch(`${githubUrl}/${subUrl}`, httpOptions)
-          .then((res) => res.text())
-          .then((res) => {
-            subscriber.next(res);
-            subscriber.complete();
-          })
-          .catch((err) => {
-            subscriber.error(err);
-          });
-      })
+  defer(() =>
+    fetch(`${githubUrl}/${subUrl}`, {
+      signal: AbortSignal.timeout(5000),
+      headers: {
+        ...(Cookie === undefined ? {} : { Cookie }),
+        'User-Agent':
+          'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.149 Safari/537.36',
+      },
+    }).then((res) => res.text())
   );
 
 const getGithubList$ = () =>

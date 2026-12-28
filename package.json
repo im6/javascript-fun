@@ -11,8 +11,8 @@
     "build:dynamodb-observables": "bun run --filter dynamodb-observables build",
     "web": "cd packages/javascript-fun && NODE_ENV=production bun ./src/server/index.ts",
     "render": "cd packages/javascript-fun && NODE_ENV=production bun ./src/render/index.tsx",
-    "admin": "cd packages/admin && ts-node index.ts",
-    "collect": "cd packages/crawler && ts-node index.ts",
+    "admin": "cd packages/admin && bun --no-env-file --preload ../../tasks/load-env.ts ./index.ts",
+    "collect": "cd packages/crawler && bun --no-env-file --preload ../../tasks/load-env.ts ./index.ts",
     "sync": "cd packages/db-sync && ts-node index.ts",
     "lint": "bun lint --no-script --rule '@typescript-eslint/no-explicit-any: off' packages",
     "cp": ". ./tasks/cp.sh"

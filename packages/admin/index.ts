@@ -1,13 +1,12 @@
-require('dotenv').config({ path: '../../../javascript-fun.env' });
-
-const prompts = require('prompts');
-import { GitSchema, SiteSchema } from './interface';
+import type { GitSchema, SiteSchema } from './interface';
 import {
   putNewEntry,
   validateGithubUrl,
   validateWebUrl,
   validateCategoryName,
 } from './promise';
+
+const prompts = require('prompts');
 
 const githubUrlFormat = /^[a-zA-Z0-9-]+\/[a-zA-Z0-9-.]+$/;
 const webUrlFormat = /^https?:/;
