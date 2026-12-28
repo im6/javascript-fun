@@ -8,9 +8,7 @@ interface LinkBoxProps {
 }
 
 const LinkBox: FC<LinkBoxProps> = ({ url, name, desc }) => (
-  <div
-    className={`pure-u-xl-1-4 pure-u-lg-1-3 pure-u-md-1-2 pure-u-sm-1-2 pure-u-1-2 ${style.box}`}
-  >
+  <div className={`w-1/2 lg:w-1/3 xl:w-1/4 ${style.box}`}>
     <h3>
       <a href={url} title={desc}>
         {name}

@@ -18,9 +18,7 @@ const GitBox: FC<GitBoxProps> = ({
   lazyImg,
   inactiveDate,
 }) => (
-  <div
-    className={`pure-u-xl-1-5 pure-u-lg-1-4 pure-u-md-1-3 pure-u-sm-1-2 pure-u-1-2 ${style.box}`}
-  >
+  <div className={`w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/5 ${style.box}`}>
     <img src={img} alt={name} data-i={lazyImg} />
     <div className={style.rightText}>
       <h3>{name}</h3>

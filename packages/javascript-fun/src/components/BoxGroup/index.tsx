@@ -30,7 +30,7 @@ const BoxGroup: FC<BoxGroupProps> = ({
         </a>
         {title}
       </h2>
-      <div className="pure-g">{children}</div>
+      <div className="flex flex-wrap content-start">{children}</div>
     </Fragment>
   );
 };
