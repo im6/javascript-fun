@@ -1,20 +1,33 @@
-import express from 'express';
-import { gitMd, linkMd, staticHtml } from './middleware';
-import { staticFolder, publicPath } from '../config';
+import { join } from 'path';
+import { Hono } from 'hono';
+import { serveStatic } from '@hono/bun';
+import { gitMd, linkMd } from './middleware';
+import { renderOutputFolder, staticFolder } from '../config';
 
-const app = express();
-if (process.env.NODE_ENV === 'development') {
-  app.get('/', gitMd);
-  app.get('/node', gitMd);
-  app.get('/library', gitMd);
-  app.get('/site', linkMd);
+const app = new Hono({ strict: false });
+const isDevelopment = process.env.NODE_ENV === 'development';
+
+app.get(
+  '/assets/*',
+  serveStatic({
+    root: join(staticFolder, 'public'),
+    rewriteRequestPath: (pathname) => pathname.replace(/^\/assets\//, ''),
+  })
+);
+
+if (isDevelopment) {
+  app.get('/', () => gitMd('/'));
+  app.get('/node', () => gitMd('/node/'));
+  app.get('/library', () => gitMd('/library/'));
+  app.get('/site', () => linkMd('/site/'));
 } else {
-  app.get('/', staticHtml);
-  app.get('/node', staticHtml);
-  app.get('/library', staticHtml);
-  app.get('/site', staticHtml);
-}
+  const staticPage = (page: string) =>
+    serveStatic({ path: join(renderOutputFolder, page, 'index.html') });
 
-app.use(publicPath, express.static(`${staticFolder}/public`));
+  app.get('/', staticPage('/'));
+  app.get('/node', staticPage('/node/'));
+  app.get('/library', staticPage('/library/'));
+  app.get('/site', staticPage('/site/'));
+}
 
 export default app;

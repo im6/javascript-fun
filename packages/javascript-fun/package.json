@@ -17,6 +17,7 @@
     "@babel/preset-env": "^7.22.2",
     "@babel/preset-react": "^7.22.3",
     "@babel/preset-typescript": "^7.21.5",
+    "@hono/bun": "1.0.3",
     "@tailwindcss/postcss": "4.3.5",
     "@testing-library/react": "^14.0.0",
     "@types/bun": "1.5.0",
@@ -27,6 +28,7 @@
     "clean-webpack-plugin": "^4.0.0",
     "css-loader": "^6.8.1",
     "css-minimizer-webpack-plugin": "^5.0.0",
+    "hono": "5.0.6",
     "jest-environment-jsdom": "^29.5.0",
     "mini-css-extract-plugin": "^2.7.6",
     "numeral": "^2.0.6",
@@ -35,12 +37,12 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "tailwindcss": "4.3.5",
+    "terser-webpack-plugin": "^5.3.0",
     "ts-loader": "^9.4.3",
     "typed.js": "^2.0.16",
     "webpack": "^5.84.1",
     "webpack-cli": "^5.1.1",
-    "webpack-node-externals": "^3.0.0",
-    "terser-webpack-plugin": "^5.3.0"
+    "webpack-node-externals": "^3.0.0"
   },
   "browserslist": [
     "defaults",

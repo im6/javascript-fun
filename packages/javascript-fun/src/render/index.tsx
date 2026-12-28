@@ -1,6 +1,6 @@
 import fs from 'fs';
 import { resolve } from 'path';
-import { renderToStaticNodeStream } from 'react-dom/server';
+import { renderToPipeableStream } from 'react-dom/server';
 import { githubUrl, gitJsonPath, siteJsonPath } from 'app-constant';
 
 import AppContainer from '../components/AppContainer';
@@ -21,6 +21,31 @@ import { GitGroupSchema, LinkGroupSchema } from '../typings/interface';
 
 const enableCdn = false; // To enable CDN, it requires to commit dist folder into version control
 const nowDate = `${new Date().toLocaleString()} EST`;
+
+const writePage = (url: string, html: JSX.Element) => {
+  let failed = false;
+  const reportError = (error: unknown) => {
+    failed = true;
+    process.exitCode = 1;
+    console.error(`Could not render ${url}`, error);
+  };
+
+  const { pipe } = renderToPipeableStream(html, {
+    onAllReady() {
+      if (failed) return;
+
+      const output = fs.createWriteStream(
+        `${renderOutputFolder}${url}index.html`
+      );
+      output.on('error', reportError);
+      output.on('finish', () => {
+        console.log(`output ${url} success`);
+      });
+      pipe(output);
+    },
+    onError: reportError,
+  });
+};
 
 const generateGitPage = (url: string) => {
   const appJs = fs.readFileSync(criticalAssetPath.gitJs);
@@ -54,17 +79,7 @@ const generateGitPage = (url: string) => {
     </AppContainer>
   );
 
-  const jsonOutputUrl = `${renderOutputFolder}${url}index.html`;
-
-  const contentStream = renderToStaticNodeStream(htmlDOM);
-
-  const writableStream = fs.createWriteStream(jsonOutputUrl);
-  writableStream.write('<!DOCTYPE html>');
-
-  const stream = contentStream.pipe(writableStream);
-  stream.on('finish', () => {
-    console.log(`output ${url} success`);
-  });
+  writePage(url, htmlDOM);
 };
 
 const generateSitePage = (url: string) => {
@@ -97,17 +112,7 @@ const generateSitePage = (url: string) => {
     </AppContainer>
   );
 
-  const jsonOutputUrl = `${renderOutputFolder}${url}index.html`;
-
-  const contentStream = renderToStaticNodeStream(htmlDOM);
-
-  const writableStream = fs.createWriteStream(jsonOutputUrl);
-  writableStream.write('<!DOCTYPE html>');
-
-  const stream = contentStream.pipe(writableStream);
-  stream.on('finish', () => {
-    console.log(`output ${url} success`);
-  });
+  writePage(url, htmlDOM);
 };
 
 if (!fs.existsSync(renderOutputFolder)) {
