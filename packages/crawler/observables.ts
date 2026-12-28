@@ -58,17 +58,15 @@ const getGithubList$ = () =>
               }),
               retry(retryAttempt),
               map((v) => parseExtractGithub(v as string)),
-              catchError(
-                (): Observable<GitParseResult> =>
-                  of({
-                    star: -1,
-                    formattedStarNum: '',
-                    lastUpdate: '',
-                  })
+              catchError((): Observable<GitParseResult> =>
+                of({
+                  star: -1,
+                  formattedStarNum: '',
+                  lastUpdate: '',
+                })
               ),
-              map(
-                (parseRes: GitParseResult): GitSchema =>
-                  mergeResult(v, parseRes)
+              map((parseRes: GitParseResult): GitSchema =>
+                mergeResult(v, parseRes)
               ),
               tap(({ star, github }) => {
                 if (star < 0) {
