@@ -1,4 +1,6 @@
+/** @vitest-environment jsdom */
 import { render } from '@testing-library/react';
+import { describe, expect, test } from 'bun:test';
 import GithubCorner from '.';
 
 describe('render properly', () => {
