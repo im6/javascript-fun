@@ -23,8 +23,5 @@
     "collect": "cd packages/crawler && bun --env-file=../../../javascript-fun.env ./index.ts",
     "lint": "bun lint --no-script --rule '@typescript-eslint/no-explicit-any: off' packages",
     "cp": ". ./tasks/cp.sh"
-  },
-  "dependencies": {
-    "typescript": "^5.0.4"
   }
 }
