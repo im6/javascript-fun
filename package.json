@@ -4,6 +4,9 @@
   "workspaces": [
     "packages/*"
   ],
+  "catalog": {
+    "rxjs": "^7.8.1"
+  },
   "scripts": {
     "test": "bun test --isolate",
     "typecheck": "bun check --project packages/javascript-fun",
@@ -20,7 +23,6 @@
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.341.0",
     "@aws-sdk/util-dynamodb": "^3.341.0",
-    "rxjs": "^7.8.1",
     "typescript": "^5.0.4"
   }
 }

@@ -11,6 +11,7 @@
     "dynamodb-observables": "workspace:*",
     "lodash.groupby": "^4.6.0",
     "lodash.orderby": "^4.6.0",
-    "progress": "^2.0.3"
+    "progress": "^2.0.3",
+    "rxjs": "catalog:"
   }
 }
