@@ -4,8 +4,6 @@
   "workspaces": {
     "": {
       "dependencies": {
-        "@aws-sdk/client-dynamodb": "^3.341.0",
-        "@aws-sdk/util-dynamodb": "^3.341.0",
         "typescript": "^5.0.4",
       },
     },
@@ -13,10 +11,12 @@
       "name": "admin",
       "version": "1.0.0",
       "dependencies": {
+        "@aws-sdk/client-dynamodb": "catalog:",
+        "@aws-sdk/util-dynamodb": "catalog:",
         "prompts": "^2.4.2",
       },
       "devDependencies": {
-        "@types/node": "^20.2.5",
+        "@types/node": "catalog:",
       },
     },
     "packages/app-constant": {
@@ -27,7 +27,7 @@
       "name": "crawler",
       "version": "1.0.0",
       "dependencies": {
-        "@types/bun": "1.5.0",
+        "@types/bun": "catalog:",
         "@types/progress": "^2.0.5",
         "app-constant": "workspace:*",
         "cheerio": "^1.0.0-rc.12",
@@ -43,12 +43,12 @@
       "name": "dynamodb-observables",
       "version": "1.0.0",
       "dependencies": {
-        "@aws-sdk/client-dynamodb": "^3.341.0",
-        "@aws-sdk/util-dynamodb": "^3.341.0",
+        "@aws-sdk/client-dynamodb": "catalog:",
+        "@aws-sdk/util-dynamodb": "catalog:",
         "rxjs": "catalog:",
       },
       "devDependencies": {
-        "@types/node": "^20.2.5",
+        "@types/node": "catalog:",
       },
     },
     "packages/javascript-fun": {
@@ -57,7 +57,7 @@
       "dependencies": {
         "@hono/bun": "1.0.3",
         "@tailwindcss/postcss": "4.3.5",
-        "@types/bun": "1.5.0",
+        "@types/bun": "catalog:",
         "@types/react": "^18.2.7",
         "@types/react-dom": "^18.2.4",
         "app-constant": "workspace:*",
@@ -75,6 +75,10 @@
     },
   },
   "catalog": {
+    "@aws-sdk/client-dynamodb": "^3.341.0",
+    "@aws-sdk/util-dynamodb": "^3.341.0",
+    "@types/bun": "1.5.0",
+    "@types/node": "^20.2.5",
     "rxjs": "^7.8.1",
   },
   "packages": {

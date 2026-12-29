@@ -12,11 +12,11 @@
     "dist"
   ],
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "^3.341.0",
-    "@aws-sdk/util-dynamodb": "^3.341.0",
+    "@aws-sdk/client-dynamodb": "catalog:",
+    "@aws-sdk/util-dynamodb": "catalog:",
     "rxjs": "catalog:"
   },
   "devDependencies": {
-    "@types/node": "^20.2.5"
+    "@types/node": "catalog:"
   }
 }

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "license": "MIT",
   "dependencies": {
-    "@types/bun": "1.5.0",
+    "@types/bun": "catalog:",
     "@types/progress": "^2.0.5",
     "app-constant": "workspace:*",
     "cheerio": "^1.0.0-rc.12",

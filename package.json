@@ -5,6 +5,10 @@
     "packages/*"
   ],
   "catalog": {
+    "@aws-sdk/client-dynamodb": "^3.341.0",
+    "@aws-sdk/util-dynamodb": "^3.341.0",
+    "@types/bun": "1.5.0",
+    "@types/node": "^20.2.5",
     "rxjs": "^7.8.1"
   },
   "scripts": {
@@ -21,8 +25,6 @@
     "cp": ". ./tasks/cp.sh"
   },
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "^3.341.0",
-    "@aws-sdk/util-dynamodb": "^3.341.0",
     "typescript": "^5.0.4"
   }
 }
