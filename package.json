@@ -6,6 +6,7 @@
   ],
   "scripts": {
     "test": "bun test --isolate",
+    "typecheck": "bun check --project packages/javascript-fun",
     "dev": "bun run --filter javascript-fun dev",
     "build": "bun run --filter javascript-fun build",
     "build:dynamodb-observables": "bun run --filter dynamodb-observables build",
