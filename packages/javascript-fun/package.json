@@ -39,7 +39,7 @@
     "dev:assets": "bun ./build.ts --watch",
     "dev:server": "NODE_ENV=development bun --watch ./src/server/index.ts",
     "build": "bun ./build.ts",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "bun check",
     "test": "bun test --isolate"
   }
 }
