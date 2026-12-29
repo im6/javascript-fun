@@ -1,5 +1,6 @@
 import { DynamoDB } from '@aws-sdk/client-dynamodb';
 import { marshall, unmarshall } from '@aws-sdk/util-dynamodb';
+import type { CategorySchema } from './interface';
 
 const dynamodb = new DynamoDB({ apiVersion: '2012-08-10' });
 
@@ -56,7 +57,7 @@ export const validateWebUrl = (url) =>
   });
 
 export const validateCategoryName = (name) =>
-  new Promise((resolve, reject) => {
+  new Promise<CategorySchema[]>((resolve, reject) => {
     const params = {
       TableName: 'jsfun_category',
       ScanFilter: {
@@ -75,7 +76,7 @@ export const validateCategoryName = (name) =>
         reject(err);
         return;
       }
-      const data = raw.Items.map((v) => unmarshall(v));
+      const data = raw.Items.map((v) => unmarshall(v) as CategorySchema);
       resolve(data);
     });
   });

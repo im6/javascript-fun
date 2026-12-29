@@ -25,7 +25,7 @@ const crawlerStepDelay = 800;
 const retryAttempt = 3;
 const { MY_COOKIE: Cookie } = process.env;
 
-const category$ = new Subject();
+const category$ = new Subject<Record<string, unknown>[]>();
 getCategory$().subscribe(category$);
 
 export const getSiteData$ = () => forkJoin([category$, getSite$()]);
@@ -45,19 +45,19 @@ const getGithubPage$ = (subUrl: string) =>
 const getGithubList$ = () =>
   defer(() =>
     getGithub$().pipe(
-      switchMap((x: any) => {
+      switchMap((rows) => {
         const bar = new ProgressBar('complete :gitIndex of :total: :gtnm', {
-          total: x.length,
+          total: rows.length,
         });
-        return from<Observable<GitSchema>>(x).pipe(
-          map((v: GitSchema, k: number) => [v, k]),
-          concatMap(([v, gitIndex]: any[]) =>
-            getGithubPage$(v.github).pipe(
+        return from(rows).pipe(
+          concatMap((row, gitIndex) => {
+            const entry = row as typeof row & GitSchema;
+            return getGithubPage$(entry.github).pipe(
               tap(() => {
-                bar.tick({ gitIndex: gitIndex + 1, gtnm: v.github });
+                bar.tick({ gitIndex: gitIndex + 1, gtnm: entry.github });
               }),
               retry(retryAttempt),
-              map((v) => parseExtractGithub(v as string)),
+              map(parseExtractGithub),
               catchError((): Observable<GitParseResult> =>
                 of({
                   star: -1,
@@ -65,9 +65,7 @@ const getGithubList$ = () =>
                   lastUpdate: '',
                 })
               ),
-              map((parseRes: GitParseResult): GitSchema =>
-                mergeResult(v, parseRes)
-              ),
+              map((parseResult) => mergeResult(entry, parseResult)),
               tap(({ star, github }) => {
                 if (star < 0) {
                   // eslint-disable-next-line no-console
@@ -75,8 +73,8 @@ const getGithubList$ = () =>
                 }
               }),
               delay(crawlerStepDelay)
-            )
-          ),
+            );
+          }),
           toArray()
         );
       })

@@ -47,7 +47,7 @@ const getGitPrompts = () =>
       name: 'group',
       message: 'What is the group name?',
       validate: async (value) => {
-        const matches: any = await validateCategoryName(value);
+        const matches = await validateCategoryName(value);
         if (matches.length === 0) {
           return 'Category name not found';
         }
@@ -98,7 +98,7 @@ const getSitePrompts = () =>
       name: 'group',
       message: 'What is the group name?',
       validate: async (value) => {
-        const matches: any = await validateCategoryName(value);
+        const matches = await validateCategoryName(value);
         if (matches.length === 0) {
           return 'Category name not found';
         }

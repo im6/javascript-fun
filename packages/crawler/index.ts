@@ -15,10 +15,9 @@ const siteData$ = getSiteData$();
 const githubData$ = getGithubData$();
 
 githubData$.subscribe({
-  next: (res: any) => {
-    const [d0, d1] = res;
-    const cateMap = generateCateMap(d0);
-    const data = groupGithub(d1, cateMap);
+  next: ([categories, repos]) => {
+    const cateMap = generateCateMap(categories);
+    const data = groupGithub(repos, cateMap);
     fs.writeFile(
       resolve(process.cwd(), '../../', gitJsonPath),
       JSON.stringify(data),
@@ -36,8 +35,7 @@ githubData$.subscribe({
 });
 
 siteData$.subscribe({
-  next: (res: any) => {
-    const [grps, sites] = res;
+  next: ([grps, sites]) => {
     const siteList = groupSite(sites, grps);
     fs.writeFile(
       resolve(process.cwd(), '../../', siteJsonPath),
