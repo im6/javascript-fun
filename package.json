@@ -11,8 +11,8 @@
     "build:dynamodb-observables": "bun run --filter dynamodb-observables build",
     "web": "cd packages/javascript-fun && NODE_ENV=production bun ./src/server/index.ts",
     "render": "cd packages/javascript-fun && NODE_ENV=production bun ./src/render/index.tsx",
-    "admin": "cd packages/admin && bun --no-env-file --preload ../../tasks/load-env.ts ./index.ts",
-    "collect": "cd packages/crawler && bun --no-env-file --preload ../../tasks/load-env.ts ./index.ts",
+    "admin": "cd packages/admin && bun --env-file=../../../javascript-fun.env ./index.ts",
+    "collect": "cd packages/crawler && bun --env-file=../../../javascript-fun.env ./index.ts",
     "lint": "bun lint --no-script --rule '@typescript-eslint/no-explicit-any: off' packages",
     "cp": ". ./tasks/cp.sh"
   },
@@ -20,7 +20,6 @@
     "@aws-sdk/client-dynamodb": "^3.341.0",
     "@aws-sdk/util-dynamodb": "^3.341.0",
     "@types/node": "^20.2.5",
-    "dotenv": "^16.0.3",
     "rxjs": "^7.8.1",
     "typescript": "^5.0.4"
   }
